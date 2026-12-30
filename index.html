@@ -40,7 +40,7 @@ button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid #
 #hud.tight #nm{display:none}#hud.tight #num::before{content:"No. "}
 #pinit{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + var(--sab));font-size:15px}
 #tag{position:absolute;left:50%;bottom:calc(24px + var(--sab));width:min(340px,calc(100% - 28px));padding:15px 25px 17px;transform:translate(-50%,24px) rotate(.4deg);opacity:0;pointer-events:none;transition:.32s cubic-bezier(.2,.9,.3,1.2)}
-#tag.on{opacity:1;transform:translate(-50%,0) rotate(-.5deg);pointer-events:auto}
+#tag.on{opacity:1;transform:translate(-50%,0) rotate(-.5deg)}#tag.low.on{pointer-events:auto}
 #tag:not(.low){bottom:calc(33% + var(--sab))}
 #tag .top{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px;color:var(--yarn);min-height:26px}#tag .top:empty{display:none}
 #tag h2{font-size:29px;line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:3px 0 7px;text-wrap:balance}
