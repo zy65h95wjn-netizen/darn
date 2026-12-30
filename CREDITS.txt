@@ -1,0 +1,5 @@
+Darn
+
+Three.js (MIT licence, see js/three-LICENSE.txt).
+Some sound effects were made with Stable Audio 3 Small SFX by Stability AI.
+Everything else was drawn or generated for this game.

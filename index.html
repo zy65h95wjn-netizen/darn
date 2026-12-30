@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Darn</title>
+<meta name="description" content="Eighteen holes of mini golf on an old quilt. Every one of them needs mending.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Darn">
+<meta property="og:description" content="Mini golf on an old quilt. Mind the cat.">
+<meta property="og:image" content="https://zy65h95wjn-netizen.github.io/darn/img/icon-512.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#c93a3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Darn">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light;--yarn:#d8322f;--ink:#2a1a26;--tag:#fffaf0;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none;background:#c98f5c;color:var(--ink);font:500 16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+body{position:fixed;inset:0;contain:strict}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:700 16px/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--tag);border:0;border-radius:3px;min-height:46px;padding:0 18px;cursor:pointer;box-shadow:0 1px 0 #fff inset,0 3px 9px rgba(40,10,20,.28);touch-action:manipulation}
+button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid #2f63d0;outline-offset:2px}
+[hidden]{display:none!important}
+/* woven labels: satin, a folded edge, a stitch at each corner */
+.sew{position:relative;background:repeating-linear-gradient(0deg,rgba(120,90,60,.055) 0 1px,transparent 1px 3px),linear-gradient(96deg,#fffdf7,#fbf3e2 46%,#fffdf8 60%,#f7eedb);box-shadow:0 1px 0 #fff inset,0 -1px 0 rgba(120,90,60,.22) inset,0 7px 20px rgba(40,10,20,.34);border-radius:3px}
+.sew::before,.sew::after{content:"";position:absolute;top:0;bottom:0;width:13px;pointer-events:none;background:linear-gradient(45deg,transparent 43%,var(--yarn) 43% 57%,transparent 57%) 50% 7px/9px 9px no-repeat,linear-gradient(-45deg,transparent 43%,var(--yarn) 43% 57%,transparent 57%) 50% 7px/9px 9px no-repeat,linear-gradient(45deg,transparent 43%,var(--yarn) 43% 57%,transparent 57%) 50% calc(100% - 7px)/9px 9px no-repeat,linear-gradient(-45deg,transparent 43%,var(--yarn) 43% 57%,transparent 57%) 50% calc(100% - 7px)/9px 9px no-repeat}
+.sew::before{left:3px}.sew::after{right:3px}
+#hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--sat)) 10px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none;opacity:0;transform:translateY(-16px);transition:.3s}
+#hud.on{opacity:1;transform:none}#hud.on>*{pointer-events:auto}#hud:not(.on)>*{pointer-events:none}
+#back{width:46px;padding:0;display:grid;place-items:center;flex:none}
+#where{display:flex;align-items:center;gap:8px;height:46px;padding:0 19px;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer}
+#num{color:var(--yarn);font-size:19px}
+#tally{height:46px;display:flex;align-items:center;padding:0 16px}
+#tally svg{display:block;max-width:42vw}
+#hud.tight #nm{display:none}#hud.tight #num::before{content:"No. "}
+#pinit{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + var(--sab));font-size:15px}
+#tag{position:absolute;left:50%;bottom:calc(24px + var(--sab));width:min(340px,calc(100% - 28px));padding:15px 25px 17px;transform:translate(-50%,24px) rotate(.4deg);opacity:0;pointer-events:none;transition:.32s cubic-bezier(.2,.9,.3,1.2)}
+#tag.on{opacity:1;transform:translate(-50%,0) rotate(-.5deg);pointer-events:auto}
+#tag:not(.low){bottom:calc(33% + var(--sab))}
+#tag .top{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px;color:var(--yarn);min-height:26px}#tag .top:empty{display:none}
+#tag h2{font-size:29px;line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:3px 0 7px;text-wrap:balance}
+#tag .why{font-size:16.5px;text-wrap:pretty}
+#tag .care{margin-top:10px;padding-top:9px;border-top:2px dashed rgba(90,50,60,.32);font-size:14.5px;font-weight:700}
+#tag .btns{display:flex;gap:9px;margin-top:14px}#tag .btns:empty{display:none}
+#tag button{flex:1;background:#efe4cc;box-shadow:0 1px 0 #fff inset,0 1px 3px rgba(40,10,20,.25);white-space:nowrap;padding:0 12px}#tag button.main{background:var(--yarn);color:#fff;box-shadow:0 2px 6px rgba(40,10,20,.3);flex:1.35}
+#home{position:absolute;left:0;right:0;bottom:0;padding:0 14px calc(16px + var(--sab));display:grid;gap:9px;justify-items:center;opacity:0;pointer-events:none;transition:.35s;transform:translateY(20px)}
+#home.on{opacity:1;transform:none}#home.on button{pointer-events:auto}
+#sum{padding:9px 24px;font-size:14.5px;text-align:center;--yarn:#d8322f}#sum i{display:inline-block;width:12px;height:3px;border-radius:2px;background:#d8322f;margin:0 5px;vertical-align:middle;opacity:.55}#sum .under{color:#1f7a45}#sum .over{color:#b32a25}
+#row{display:flex;gap:9px;width:100%;max-width:440px}#row button{flex:1;padding:0 8px;font-size:14.5px}#row #play{flex:2;background:#d8322f;color:#fff;font-size:17px;min-height:52px;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 4px 12px rgba(40,10,20,.36)}#row button{min-height:52px}
+#sure{position:absolute;inset:0;display:grid;place-items:center;background:rgba(50,20,20,.42);z-index:4}#sure .sew{width:min(320px,calc(100% - 40px));padding:20px 26px;--yarn:#d8322f}#sure h2{font-size:24px;margin-bottom:6px}#sure div div{display:flex;gap:9px;margin-top:16px}#sure button{flex:1;box-shadow:0 1px 3px rgba(40,10,20,.3)}#yes{background:#d8322f;color:#fff}
+#veil{position:absolute;inset:0;background:#fff3d6;opacity:0;pointer-events:none;transition:opacity .28s;z-index:5}#veil.on{opacity:1}
+#load{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:16px;background:#c93a3a;color:#fff3d6;font-weight:700;transition:opacity .6s}#load.off{opacity:0;pointer-events:none}
+#load svg{width:86px;animation:roll 1.5s linear infinite}@keyframes roll{to{transform:rotate(360deg)}}
+#finger{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.4);opacity:0;pointer-events:none;display:none}#finger.on{display:block}
+@media (min-width:760px){#tag{left:auto;right:26px;transform:translate(0,24px)}#tag.on{transform:rotate(-.5deg)}}
+@media (prefers-reduced-motion:reduce){#load svg{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Darn, a mini golf game. Pull back and let go to putt."></canvas>
+<div id="hud">
+  <button id="back" aria-label="Back to the quilt"><svg width="24" height="24" viewBox="0 0 24 24"><g fill="#d8322f"><rect x="2" y="2" width="6" height="6"/><rect x="16" y="2" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/><rect x="2" y="16" width="6" height="6"/><rect x="16" y="16" width="6" height="6"/></g><g fill="#2f63d0"><rect x="9" y="2" width="6" height="6"/><rect x="2" y="9" width="6" height="6"/><rect x="16" y="9" width="6" height="6"/><rect x="9" y="16" width="6" height="6"/></g></svg></button>
+  <div id="where" class="sew"><span id="num"></span><span id="nm"></span></div>
+  <div id="tally" class="sew" role="img"></div>
+</div>
+<button id="pinit" hidden>Safety pin it</button>
+<div id="finger" aria-hidden="true"></div>
+<section id="tag" class="sew" aria-live="polite"><div class="top"></div><h2></h2><p class="why"></p><p class="care"></p><div class="btns"></div></section>
+<div id="home"><div id="sum" class="sew"></div><div id="row"><button id="snd">Sound on</button><button id="play">Start mending</button><button id="again" hidden>Unpick it all</button></div></div>
+<div id="sure" hidden><div class="sew"><h2>Unpick the whole quilt?</h2><p>All eighteen holes open up again and this round's strokes are gone.</p><div><button id="no">Keep it</button><button id="yes">Unpick it</button></div></div></div>
+<div id="veil"></div>
+<div id="load"><svg viewBox="0 0 86 86" fill="none" stroke="#fff3d6" stroke-width="5" stroke-linecap="round"><circle cx="43" cy="43" r="36"/><path d="M12 33c18-14 44-14 62 0M9 47c20-13 48-13 68 0M16 62c16-10 38-10 54 0M31 10c-13 20-13 46 0 66M46 8c-9 22-9 48 0 70M61 13c-6 18-6 42 0 60"/></svg><p>Threading the needle</p></div>
+<script type="module" src="js/game.js"></script>
+<script>
+// Saved to a home screen from a plain web link, it also works with no signal.
+if ('serviceWorker' in navigator && window.top === window && !/claude/.test(location.hostname) && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{ "name": "Darn", "short_name": "Darn", "description": "Eighteen holes of mini golf on an old quilt. Every one of them needs mending.", "start_url": "./index.html", "scope": "./", "display": "fullscreen", "orientation": "portrait", "background_color": "#c93a3a", "theme_color": "#c93a3a",
+  "icons": [ { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ] }
